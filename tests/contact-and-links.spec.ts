@@ -114,16 +114,16 @@ for (const path of [
   '/terms-of-service/',
   '/no-such/',
 ]) {
-  test(`footer on ${path} links to Free For Charity and the editing steps`, async ({ page }) => {
+  test(`footer on ${path} links to Free For Charity and Manage this site`, async ({ page }) => {
     await page.goto(path)
     const footer = page.locator('#ffc-standard-footer')
     await expect(footer.getByRole('link', { name: 'Free For Charity' })).toHaveAttribute(
       'href',
       'https://freeforcharity.org/'
     )
-    await expect(footer.getByRole('link', { name: 'How to edit this site' })).toHaveAttribute(
+    await expect(footer.getByRole('link', { name: 'Manage this site' })).toHaveAttribute(
       'href',
-      /github\.com\/FreeForCharity\/FFC-EX-coronadonationalforestheritagesociety\.org#how-to-edit/
+      /github\.com\/FreeForCharity\/FFC-EX-coronadonationalforestheritagesociety\.org#manage-this-site/
     )
   })
 }

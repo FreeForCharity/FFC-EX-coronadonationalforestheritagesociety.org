@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   // The pages link to /privacy-policy/ and /terms-of-service/, so each route needs its own folder.
   trailingSlash: true,
   env: {
-    // The footer's "How to edit this site" link names this site's own repository.
+    // The footer's "Manage this site" link names this site's own repository.
     // GitHub Actions sets GITHUB_REPOSITORY on every build.
     NEXT_PUBLIC_GITHUB_REPOSITORY:
       process.env.NEXT_PUBLIC_GITHUB_REPOSITORY || process.env.GITHUB_REPOSITORY || '',
