@@ -139,6 +139,11 @@
       if (CHECKS[input.name]) {
         input.addEventListener('change', check.bind(null, input.name))
         input.addEventListener('blur', check.bind(null, input.name))
+        // Clear a message while typing: clearing it on blur would move the button
+        // out from under the click that caused the blur.
+        input.addEventListener('input', function () {
+          if (box.classList.contains('forminator-has_error')) check(input.name)
+        })
       }
     })
 
