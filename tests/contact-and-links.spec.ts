@@ -63,3 +63,11 @@ test('header search opens the page that has the words', async ({ page }) => {
     .poll(() => page.evaluate(() => String(window.getSelection())))
     .toBe('memberships, and volunteering')
 })
+
+test('Support Kentucky Camp links to the page Kentucky Camp uses now', async ({ page }) => {
+  await page.goto('/donate-or-volunteer/')
+  await expect(page.getByRole('link', { name: 'Support Kentucky Camp' })).toHaveAttribute(
+    'href',
+    'https://www.kentuckycamp.org/duesanddonation/duesanddonation.html'
+  )
+})
