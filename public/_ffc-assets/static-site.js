@@ -41,7 +41,7 @@
         box = document.createElement('p')
         box.className = 'ffc-form-note'
         box.setAttribute('role', 'status')
-        box.style.cssText = 'padding:14px 0 0;font-weight:600'
+        box.style.cssText = 'padding:14px 0 0;font-weight:600;overflow-wrap:anywhere'
         form.appendChild(box)
       }
       box.style.color = isError ? '#b3261e' : ''
