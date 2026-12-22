@@ -103,10 +103,10 @@ const Footer: React.FC = () => {
               <div>
                 <p className="font-semibold text-[18px]">Email</p>
                 <a
-                  href="mailto:info@coronadonationalforestheritagesociety.org"
+                  href="mailto:info@browncanyonranch.org"
                   className="text-[14px] hover:text-[var(--ffc-yellow)] transition-colors break-all aria-font"
                 >
-                  info@coronadonationalforestheritagesociety.org
+                  info@browncanyonranch.org
                 </a>
               </div>
             </div>
