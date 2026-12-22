@@ -53,7 +53,8 @@ test('old WordPress address of the donate page still arrives', async ({ page }) 
 test('header search opens the page that has the words', async ({ page }) => {
   page.setDefaultTimeout(8000)
   await page.goto('/')
-  await page.locator('#et_search_icon').click()
+  // Divi draws the icon with ::before on an empty span, which Playwright calls invisible.
+  await page.locator('#et_search_icon').dispatchEvent('click')
   const box = page.locator('form.et-search-form input[name="s"]')
   await box.fill('memberships, and volunteering')
   await box.press('Enter')
