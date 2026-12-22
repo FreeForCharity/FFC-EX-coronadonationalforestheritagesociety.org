@@ -45,7 +45,7 @@ for (const path of PAGES) {
     test('footer has the contact details', async ({ page }) => {
       await page.goto(path)
       await expect(page.getByRole('link', { name: 'info@browncanyonranch.org' })).toBeVisible()
-      await expect(page.getByText('4259 E Paseo Grande')).toBeVisible()
+      await expect(page.locator('.et_pb_blurb_3').getByText('P.O. Box 996')).toBeVisible()
     })
 
     test('footer quick links reach the pages they name', async ({ page }) => {
@@ -106,6 +106,15 @@ test('donate page shows how to give, join and volunteer at each chapter', async 
   await expect(form.getByLabel('Who do you want to reach?')).toHaveValue('browncanyon')
   await expect(form.getByLabel('What is it about?')).toHaveValue('volunteer')
 })
+
+for (const path of ['/privacy-policy/', '/terms-of-service/']) {
+  test(`${path} names the same mailbox as the contact form`, async ({ page }) => {
+    await page.goto(path)
+    await expect(
+      page.locator('#ffc-policy-content').getByRole('link', { name: 'info@browncanyonranch.org' })
+    ).toHaveAttribute('href', 'mailto:info@browncanyonranch.org')
+  })
+}
 
 for (const path of [
   '/',

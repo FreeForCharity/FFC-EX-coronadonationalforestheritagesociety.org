@@ -118,7 +118,7 @@ export default function DonateOrVolunteerPage() {
               (520) 378-0311
             </a>
             <a
-              href="mailto:info@coronadonationalforestheritagesociety.org"
+              href="mailto:info@browncanyonranch.org"
               className="inline-flex items-center gap-2 rounded-md border-2 border-[var(--ffc-primary)] px-5 py-3 text-[15px] font-semibold text-[var(--ffc-primary)] hover:bg-paper transition-colors"
             >
               <Mail className="h-5 w-5" aria-hidden="true" />

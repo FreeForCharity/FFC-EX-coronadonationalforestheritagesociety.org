@@ -44,10 +44,10 @@ export default function TermsOfService() {
           <p>
             Questions about these terms? Email{' '}
             <a
-              href="mailto:info@coronadonationalforestheritagesociety.org"
+              href="mailto:info@browncanyonranch.org"
               className="text-[var(--ffc-primary)] underline underline-offset-4 hover:text-[var(--ffc-earth)]"
             >
-              info@coronadonationalforestheritagesociety.org
+              info@browncanyonranch.org
             </a>
             .
           </p>

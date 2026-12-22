@@ -41,10 +41,10 @@ const Contact: React.FC = () => {
               Send us a note and we&apos;ll route it to the right coordinator.
             </p>
             <a
-              href="mailto:info@coronadonationalforestheritagesociety.org"
+              href="mailto:info@browncanyonranch.org"
               className="text-[15px] font-semibold text-[var(--ffc-primary)] hover:text-[var(--ffc-earth)] break-all"
             >
-              info@coronadonationalforestheritagesociety.org
+              info@browncanyonranch.org
             </a>
           </li>
           <li className="rounded-xl bg-paper border border-[var(--ffc-earth)]/15 p-7">
