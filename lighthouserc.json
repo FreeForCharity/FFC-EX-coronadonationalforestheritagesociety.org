@@ -4,8 +4,9 @@
       "staticDistDir": "./out",
       "url": [
         "http://localhost/index.html",
-        "http://localhost/privacy-policy.html",
-        "http://localhost/terms-of-service.html"
+        "http://localhost/donate-or-volunteer/index.html",
+        "http://localhost/privacy-policy/index.html",
+        "http://localhost/terms-of-service/index.html"
       ],
       "numberOfRuns": 3
     },
