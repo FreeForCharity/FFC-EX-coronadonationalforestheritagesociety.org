@@ -1,5 +1,8 @@
 /* What this copy adds to the WordPress design: the ways-to-give section, the
    questions at the top of the contact form, and readable footer links. */
+#ways-to-give {
+  scroll-margin-top: 50px;
+}
 .ffc-give {
   max-width: 1080px;
   margin: 0 auto;
@@ -77,7 +80,8 @@
   font-weight: 700;
 }
 .ffc-give-way p {
-  padding: 0 0 12px;
+  margin: 0 0 14px;
+  padding: 0;
 }
 .ffc-give a.ffc-button,
 .ffc-form-help a.ffc-button,
@@ -117,7 +121,8 @@
   text-align: center;
 }
 .ffc-form-intro {
-  padding-bottom: 20px;
+  margin: 0 0 20px;
+  padding: 0;
   color: #333;
   font-size: 16px;
   text-align: center;
@@ -132,10 +137,11 @@
   line-height: 1.6;
 }
 .ffc-form-help p {
-  padding: 0 0 12px;
+  margin: 0 0 12px;
+  padding: 0;
 }
 .ffc-form-help p:last-child {
-  padding: 0;
+  margin: 0;
 }
 .ffc-form-help a.ffc-button {
   margin: 0 10px 0 0;
