@@ -4,10 +4,19 @@
   // The charity's address for messages sent from the contact form.
   var TO = 'info@coronadonationalforestheritagesociety.org'
 
-  if (location.pathname === '/' && /[?&](page_id|p)=149(&|$)/.test(location.search)) {
-    location.replace('/donate-or-volunteer/')
+  // Where the site starts: the domain root, or /<repo>/ on github.io.
+  var BASE = new URL('../', document.currentScript.src).pathname
+  var DONATE = BASE + 'donate-or-volunteer/'
+
+  if (location.pathname === BASE && /[?&](page_id|p)=149(&|$)/.test(location.search)) {
+    location.replace(DONATE)
     return
   }
+
+  // Divi's click targets are written from the domain root.
+  ;(window.et_link_options_data || []).forEach(function (link) {
+    if (/^\/(?!\/)/.test(link.url)) link.url = BASE + link.url.slice(1)
+  })
 
   function setUpForm(form) {
     var field = function (name) {
@@ -74,7 +83,7 @@
     })
   }
 
-  var PAGES = ['/', '/donate-or-volunteer/']
+  var PAGES = [BASE, DONATE]
 
   function pageHas(path, term) {
     return fetch(path)
