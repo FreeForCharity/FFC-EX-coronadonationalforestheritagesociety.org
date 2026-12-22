@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test'
 
 const OLD_HOST = 'coronadonationalforestheritagesociety.org'
-const PAGES: string[] = ['/', '/privacy-policy/', '/terms-of-service/']
+const PAGES: string[] = ['/', '/donate-or-volunteer/', '/privacy-policy/', '/terms-of-service/']
 
 function isOldHost(url: string): boolean {
   try {

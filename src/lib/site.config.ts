@@ -5,5 +5,5 @@ export const siteConfig = { url: 'https://coronadonationalforestheritagesociety.
 export function siteUrl(path = '/'): string {
   const base = siteConfig.url.replace(/\/$/, '')
   const p = path.startsWith('/') ? path : `/${path}`
-  return p === '/' ? `${base}/` : `${base}${p}`
+  return `${base}${p.replace(/\/?$/, '/')}`
 }

@@ -26,9 +26,10 @@ export default function PrivacyPolicy() {
             Information we collect
           </h2>
           <p>
-            This site is a static informational website. We do not run forms, accounts, or analytics
-            cookies that personally identify visitors. Standard server logs may record IP address,
-            browser type, and pages visited for security and performance.
+            This site is a static informational website. We do not run accounts or analytics cookies
+            that personally identify visitors. The contact form opens a message in your own email
+            app, and nothing you type in it is stored on this site. Standard server logs may record
+            IP address, browser type, and pages visited for security and performance.
           </p>
           <h2 className="text-[22px] font-semibold text-[var(--ffc-earth)] pt-2">
             Third-party links
