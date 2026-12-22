@@ -51,10 +51,14 @@ test('old WordPress address of the donate page still arrives', async ({ page }) 
 })
 
 test('header search opens the page that has the words', async ({ page }) => {
+  page.setDefaultTimeout(8000)
   await page.goto('/')
-  await page.locator('#et_top_search .et_pb_menu__search-button, #et_search_icon').first().click()
-  const box = page.locator('form.et-search-form input[name="s"]').first()
+  await page.locator('#et_search_icon').click()
+  const box = page.locator('form.et-search-form input[name="s"]')
   await box.fill('memberships, and volunteering')
   await box.press('Enter')
-  await expect(page).toHaveURL(/\/donate-or-volunteer\//)
+  await expect(page).toHaveURL(/\/donate-or-volunteer\/\?find=/)
+  await expect
+    .poll(() => page.evaluate(() => String(window.getSelection())))
+    .toBe('memberships, and volunteering')
 })

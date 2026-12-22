@@ -94,6 +94,13 @@
       })
   }
 
+  // Select the words on the page and scroll to them, from the top down.
+  function show(term) {
+    if (!window.find) return
+    window.getSelection().removeAllRanges()
+    window.find(term, false, false, true)
+  }
+
   function setUpSearch(form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault()
@@ -112,11 +119,19 @@
           box.placeholder = 'Nothing found for "' + term + '"'
           return
         }
-        location.href = PAGES[hit] + '#:~:text=' + encodeURIComponent(term)
+        if (hit === here) {
+          box.blur()
+          show(term)
+        } else {
+          location.href = PAGES[hit] + '?find=' + encodeURIComponent(term)
+        }
       })
     })
   }
 
   document.querySelectorAll('form#forminator-module-107').forEach(setUpForm)
   document.querySelectorAll('form.et-search-form').forEach(setUpSearch)
+
+  var wanted = new URLSearchParams(location.search).get('find')
+  if (wanted) window.addEventListener('load', show.bind(null, wanted))
 })()
