@@ -71,3 +71,15 @@ test('Support Kentucky Camp links to the page Kentucky Camp uses now', async ({ 
     'https://www.kentuckycamp.org/duesanddonation/duesanddonation.html'
   )
 })
+
+test('a missing address shows the not-found page in the site design', async ({ page }) => {
+  const response = await page.goto('/no-such/page/')
+  expect(response?.status()).toBe(404)
+  await expect(page.getByRole('heading', { name: /find that page/ })).toBeVisible()
+  await expect(page.locator('#main-header')).toBeVisible()
+  const logo = page.locator('#logo')
+  await expect(logo).toBeVisible()
+  expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+  await page.getByRole('link', { name: 'Back to home' }).click()
+  await expect(page).toHaveURL(/:\d+\/$/)
+})
