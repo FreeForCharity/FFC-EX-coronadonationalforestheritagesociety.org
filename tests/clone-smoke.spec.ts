@@ -32,6 +32,8 @@ for (const path of PAGES) {
     })
     const res = await page.goto(path)
     expect(res?.status() ?? 0).toBeLessThan(400)
+    // `serve -s` would answer every address with the home page and still pass.
+    if (path !== '/') await expect(page).not.toHaveTitle(/^Home/)
     await expect(page.locator('#ffc-standard-footer')).toHaveCount(1)
     await expect(page.locator('#ffc-standard-footer')).toContainText('Free For Charity')
     expect((await page.locator('body').innerText()).trim().length).toBeGreaterThan(20)
