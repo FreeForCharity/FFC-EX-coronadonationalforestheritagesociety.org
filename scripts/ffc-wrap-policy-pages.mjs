@@ -137,7 +137,8 @@ function lift(url, up) {
  * correct under a Pages basePath.
  */
 export function liftRelativeUrls(html, depth) {
-  const up = '../'.repeat(depth);
+  // A string is a ready prefix: the 404 page is served at any depth, so it needs the site root.
+  const up = typeof depth === 'string' ? depth : '../'.repeat(depth);
   if (!up) return html;
   return String(html)
     .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${lift(v, up)}${q}`)
@@ -249,9 +250,28 @@ export function wrapPolicyPages(outDir) {
   return done;
 }
 
+/** Re-wrap the not-found page, which Pages serves for a missing address at any depth. */
+export function wrapNotFound(outDir, basePath = '') {
+  const shellPath = join(outDir, 'index.html');
+  if (!existsSync(shellPath)) return false;
+  const shell = readFileSync(shellPath, 'utf8');
+  let changed = false;
+  for (const p of [join(outDir, '404.html'), join(outDir, '404', 'index.html')]) {
+    if (!existsSync(p)) continue;
+    const page = readFileSync(p, 'utf8');
+    if (page.includes(`id="${WRAP_MARKER}"`) || !isNextBuilt(page)) continue;
+    const wrapped = wrapPolicyPage(shell, page, '', `${basePath}/`);
+    if (!wrapped) continue;
+    writeFileSync(p, wrapped);
+    changed = true;
+  }
+  return changed;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const outDir = resolve(process.argv[2] || 'out');
   const done = wrapPolicyPages(outDir);
+  if (wrapNotFound(outDir, process.env.NEXT_PUBLIC_BASE_PATH || '')) done.push('404');
   console.log(
     `[ffc-wrap-policy-pages] ${done.length ? done.join(', ') : 'no policy pages'} wrapped in the site's own design`,
   );
